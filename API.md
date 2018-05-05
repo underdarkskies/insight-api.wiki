@@ -1,5 +1,11 @@
 ## `GET`
 
+### Estimate Smartfees
+* `GET /utils/estimatesmartfee?nbBlocks=2&mode=economical`
+
+````json
+{"2":0.00001048}
+````
 ### Transactions by block and address
 
 This endpoint returns full transaction data for blocks and Addresses
