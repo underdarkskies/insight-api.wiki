@@ -1,19 +1,19 @@
 ## `GET`
 
 ### Charts: mining-revenue, difficulty, block-interval, block-size 
-* `GET /chart/difficulty`
+* `GET /api/chart/difficulty`
 
 ````json
 {"name":"Difficulty","data":{"x":"height","json":{"height":[206750,206751,....207021],"difficulty":[25348.67328088,25348.67328088,....25348.67328088]},"names":{"height":"Height","difficulty":"Difficulty"}}}
 ````
 
-* `GET /charts`
+* `GET /api/charts`
 
 ````json
 {"charts":{"block-size":{"name":"Block Size"},"block-interval":{"name":"Block Interval"},"difficulty":{"name":"Difficulty"},"mining-revenue":{"name":"Mining revenue"}}}
 ````
 ### Estimate Smartfees
-* `GET /utils/estimatesmartfee?nbBlocks=2&mode=economical`
+* `GET /api/utils/estimatesmartfee?nbBlocks=2&mode=economical`
 
 ````json
 {"2":0.00001048}
@@ -23,7 +23,7 @@
 This endpoint returns full transaction data for blocks and Addresses
 > NOTE: there is an undocumented param to paginate, didn't go digging
 
-* [`GET /txs?block={{ .hash }}`](https://github.com/underdarkskies/insight-api#transactions-by-block)
+* [`GET /api/txs?block={{ .hash }}`](https://github.com/underdarkskies/insight-api#transactions-by-block)
 
 ```json
 {
@@ -31,7 +31,7 @@ This endpoint returns full transaction data for blocks and Addresses
   "txs": [ {"transaction_details1"}, {"transaction_details2"}, ... ]
 }
 ```
-* [`GET /txs?address={{ .address }}`](https://github.com/underdarkskies/insight-api#transactions-by-address)
+* [`GET /api/txs?address={{ .address }}`](https://github.com/underdarkskies/insight-api#transactions-by-address)
 
 ```json
 {
@@ -42,16 +42,16 @@ This endpoint returns full transaction data for blocks and Addresses
 
 #### Implementation
 
-- `GET /txs?address`
-  * `btcd` Method: `searchrawtransactions`
-- `GET /txs?block`
-  * `btcd` Method: `getblock` (btcd has a verbose tx option)
+- `GET /api/txs?address`
+  * `rvnd` Method: `searchrawtransactions`
+- `GET /api/txs?block`
+  * `rvnd` Method: `getblock` (rvnd has a verbose tx option)
 
 ### Get Transaction Details
 
 This endpoint returns the full data for a given transaction
 
-* [`GET /tx/:txId`](https://github.com/underdarkskies/insight-api#transaction)
+* [`GET /api/tx/:txId`](https://github.com/underdarkskies/insight-api#transaction)
 
 ```json
 {
@@ -95,14 +95,14 @@ This endpoint returns the full data for a given transaction
 
 #### Implementation
 
-- `GET /tx/:txId`
-  * `btcd` Method: `getrawtransaction`
+- `GET /api/tx/:txId`
+  * `rvnd` Method: `getrawtransaction`
 
 ### Address details
 
 Given an address, return the balance and other details, optionally return the list of `txid` associated
 
-* [`GET /addr/:addrStr/?noTxList=1`](https://github.com/underdarkskies/insight-api#address)
+* [`GET /api/addr/:addrStr/?noTxList=1`](https://github.com/underdarkskies/insight-api#address)
 
 ```json
 {
@@ -126,15 +126,15 @@ Given an address, return the balance and other details, optionally return the li
 
 #### Implementation
 
-* `GET /addr/:addrStr/?noTxList=1`
-  - `btcd` Method: `searchrawtransactions`
+* `GET /api/addr/:addrStr/?noTxList=1`
+  - `rvnd` Method: `searchrawtransactions`
   - Note: Endpoint will modify format of responses
 
 ### UTXO details
 
 Fetch a list of UTXO given an address
 
-* [`GET /addrs/:address/utxo`](https://github.com/underdarkskies/insight-api#unspent-outputs-for-multiple-addresses)
+* [`GET /api/addrs/:address/utxo`](https://github.com/underdarkskies/insight-api#unspent-outputs-for-multiple-addresses)
 
 ```json
 [
@@ -153,7 +153,7 @@ Fetch a list of UTXO given an address
 
 #### Implementation
 
-* `GET /addrs/:address/utxo`
+* `GET /api/addrs/:address/utxo`
   - `rvnd` Method: `searchrawtransactions`
   - Note: Endpoint will modify format of responses
 
@@ -161,7 +161,7 @@ Fetch a list of UTXO given an address
 
 This endpoint is undocumented in the Insight API Docs
 
-* `GET /currency`
+* `GET /api/currency`
 
 ```json
 {
@@ -175,14 +175,14 @@ This endpoint is undocumented in the Insight API Docs
 
 #### Implementation
 
-* `GET /currency`
+* `GET /api/currency`
   - Insight only implements one exchange right now. We could easily make this more pluggable
 
 ### Get block details given block hash
 
 Get block details given the block hash
 
-* [`GET /block/:blockHash`](https://github.com/underdarkskies/insight-api#block)
+* [`GET /api/block/:blockHash`](https://github.com/underdarkskies/insight-api#block)
 
 ```json
 {
@@ -212,8 +212,8 @@ Get block details given the block hash
 
 #### Implementation
 
-* `GET /block/:blockHash`
-  - `btcd` Method: `getblock`
+* `GET /api/block/:blockHash`
+  - `rvnd` Method: `getblock`
 
 ### Block Summaries
 
@@ -221,7 +221,7 @@ Fetch the Block summaries by date.
 
 > NOTE: There appears to be more to this api. It's not returning all the blocks on a given date
 
-* [`GET /blocks?limit={{ .limit }}&blockDate={{ .blockDate }}`](https://github.com/underdarkskies/insight-api#block-summaries)
+* [`GET /api/blocks?limit={{ .limit }}&blockDate={{ .blockDate }}`](https://github.com/underdarkskies/insight-api#block-summaries)
 
 ```json
 {
@@ -249,7 +249,7 @@ Fetch the Block summaries by date.
 
 #### Implementation
 
-* `GET /blocks?limit={{ .limit }}&blockDate={{ .blockDate }}`
+* `GET /api/blocks?limit={{ .limit }}&blockDate={{ .blockDate }}`
   - No obvious method, easy to string together a couple
 
 ### Block Hash
@@ -266,7 +266,7 @@ Fetch the block hash by block height
 
 #### Implementation
 
-* `GET /block-index/:blockHeight`
+* `GET /api/block-index/:blockHeight`
   - `rvnd` Method: `getblockindex`
 
 ### Get Diagnostic Info From Node
@@ -277,7 +277,7 @@ Get diagnostic info from the RVN node backing this API. Query can be:
 - `getBestBlockHash`
 - `getLastBlockHash`
 
-* [`GET /status?q={{ .query }}`](https://github.com/underdarkskies/insight-api#status-of-the-bitcoin-network)
+* [`GET /api/status?q={{ .query }}`](https://github.com/underdarkskies/insight-api#status-of-the-bitcoin-network)
 
 ```json
 {
@@ -299,12 +299,12 @@ Get diagnostic info from the RVN node backing this API. Query can be:
 
 #### Implementation
 
-* `GET /status?q={{ .query }}`
-  - `btcd` Method: `getinfo`, `getdifficulty`, `getbestblockhash`
+* `GET /api/status?q={{ .query }}`
+  - `rvnd` Method: `getinfo`, `getdifficulty`, `getbestblockhash`
 
 ### Get Node Sync Staus
 
-* [`GET /sync`](https://github.com/underdarkskies/insight-api#historic-blockchain-data-sync-status)
+* [`GET /api/sync`](https://github.com/underdarkskies/insight-api#historic-blockchain-data-sync-status)
 
 ```json
 {
@@ -319,13 +319,13 @@ Get diagnostic info from the RVN node backing this API. Query can be:
 
 #### Implementation
 
-* `GET /sync`
+* `GET /api/sync`
   - `rvnd` Method: `getinfo`?
   - May need to check against other nodes?
 
 ### Get Node Peer Status
 
-* [`GET /peer`](https://github.com/underdarkskies/insight-api#live-network-p2p-data-sync-status)
+* [`GET /api/peer`](https://github.com/underdarkskies/insight-api#live-network-p2p-data-sync-status)
 ```json
 {
   "connected": true,
@@ -333,8 +333,8 @@ Get diagnostic info from the RVN node backing this API. Query can be:
   "port": null
 }
 ```
-* `GET /peer`
-  - `btcd` Method: `getpeerinfo`
+* `GET /api/peer`
+  - `rvnd` Method: `getpeerinfo`
 
 ## `POST`
 
@@ -342,7 +342,7 @@ Get diagnostic info from the RVN node backing this API. Query can be:
 
 Unsure what this endpoint does, undocumented
 
-* `POST /messages/verify`
+* `POST /api/messages/verify`
   - POST Body
 ```json
 {
@@ -362,7 +362,7 @@ Unsure what this endpoint does, undocumented
 
 This endpoint broadcasts a formatted ravencoin transaction
 
-* [`POST /tx/send`](https://github.com/underdarkskies/insight-api#transaction-broadcasting)
+* [`POST /api/tx/send`](https://github.com/underdarkskies/insight-api#transaction-broadcasting)
   - POST Body
 ```json
 {
@@ -378,5 +378,5 @@ This endpoint broadcasts a formatted ravencoin transaction
 
 #### Implementation
 
-* `POST /tx/send`
+* `POST /api/tx/send`
   - `rvnd` Method: `sendrawtransaction`
