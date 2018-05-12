@@ -17,7 +17,6 @@ if (error || response.statusCode !== 200) {
 }
 
 function getWinner(array, previousHeight) {
-    var array = response.body
     var winner = [];
     var winnerAddys = [];
     var count = 0;
