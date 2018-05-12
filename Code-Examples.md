@@ -12,8 +12,8 @@ needle.get('https://ravencoin.network/api/txs?block=' + previousHeight, function
 if (error || response.statusCode !== 200) {
     console.log('Explorer Api Not Available!')
 } else {
-    winner = getWinner(response.body, previousHeight);
-    console.log(winner);
+    var winners = getWinner(response.body, previousHeight);
+    console.log(winners);
 }
 
 function getWinner(array, previousHeight) {
